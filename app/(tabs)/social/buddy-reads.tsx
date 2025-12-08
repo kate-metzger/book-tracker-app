@@ -1,10 +1,12 @@
-import { View, Text, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
+import { ThemedText } from "@/components/themed-text";
 
-export default function SocialBuddyReadsScreen() {
+export default function BuddyReadsScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Buddy Reads</Text>
-    </View>
+    <ScrollView style={styles.container}>
+      <ThemedText type="title">Buddy Reads</ThemedText>
+      <ThemedText>Shared reading sessions appear here.</ThemedText>
+    </ScrollView>
   );
 }
 

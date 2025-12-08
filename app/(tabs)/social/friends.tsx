@@ -1,10 +1,12 @@
-import { View, Text, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
+import { ThemedText } from "@/components/themed-text";
 
-export default function SocialFriendsScreen() {
+export default function FriendsScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Friends</Text>
-    </View>
+    <ScrollView style={styles.container}>
+      <ThemedText type="title">Friends</ThemedText>
+      <ThemedText>Your friend list and requests go here.</ThemedText>
+    </ScrollView>
   );
 }
 

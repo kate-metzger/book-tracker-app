@@ -1,10 +1,12 @@
-import { View, Text, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
+import { ThemedText } from "@/components/themed-text";
 
 export default function SocialBookClubsScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Book Clubs</Text>
-    </View>
+    <ScrollView style={styles.container}>
+      <ThemedText type="title">Book Clubs</ThemedText>
+      <ThemedText>Join or create book clubs here.</ThemedText>
+    </ScrollView>
   );
 }
 
