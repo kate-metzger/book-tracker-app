@@ -1,26 +1,21 @@
-import { ScrollView, StyleSheet } from "react-native";
-import { Header } from "@/components/ui/header";
-import { Avatar } from "@/components/ui/avatar";
+import { ScrollView, StyleSheet } from 'react-native';
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { Button } from '@/components/ui/button';
 
-export default function SocialScreen() {
-  const friends = [
-    { name: "Alice", avatar: "https://via.placeholder.com/50" },
-    { name: "Bob", avatar: "https://via.placeholder.com/50" },
-  ];
-
+export default function SocialHome() {
   return (
-    <ScrollView style={styles.container}>
-      <Header title="Social" />
-      {friends.map((friend, index) => (
-        <Avatar key={index} uri={friend.avatar} size={50} />
-      ))}
+    <ScrollView contentContainerStyle={styles.container}>
+      <ThemedText type="title">Social</ThemedText>
+
+      <ThemedView>
+        <Button title="Go to Feed" onPress={() => {}} />
+        <Button title="Friends" onPress={() => {}} />
+        <Button title="Buddy Reads" onPress={() => {}} />
+        <Button title="Book Clubs" onPress={() => {}} />
+      </ThemedView>
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-  },
-});
+const styles = StyleSheet.create({ container: { padding: 16 } });

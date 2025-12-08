@@ -8,7 +8,7 @@ export default function ProfileScreen() {
     <ScrollView style={styles.container}>
       <Header title="Profile" />
       <Avatar uri="https://via.placeholder.com/80" size={80} />
-      <Text style={styles.name}>Katherine Metzger</Text>
+      <Text style={styles.name}>Kate Metzger</Text>
       <Button title="Edit Profile" onPress={() => alert("Edit Profile pressed")} />
     </ScrollView>
   );
