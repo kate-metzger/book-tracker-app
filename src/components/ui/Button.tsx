@@ -1,96 +1,89 @@
-import React from 'react';
+import React, { useState } from "react";
 import {
   TouchableOpacity,
-  Text,
   View,
-  ActivityIndicator,
+  Text,
   StyleSheet,
-} from 'react-native';
+  ActivityIndicator,
+  Platform,
+} from "react-native";
+
+type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps {
-  children?: React.ReactNode;       // text or custom node
-  iconLeft?: React.ReactNode;       // left icon
-  iconRight?: React.ReactNode;      // right icon
+  children?: React.ReactNode;
+  iconLeft?: React.ReactNode;
+  iconRight?: React.ReactNode;
   isDarkMode?: boolean;
-  onPress?: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
-  fullWidth?: boolean;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   disabled?: boolean;
   isLoading?: boolean;
-  style?: any;
+  fullWidth?: boolean;
+  onPress?: () => void;
 }
 
 export function Button({
   children,
   iconLeft,
   iconRight,
-  isDarkMode = false,
-  onPress,
-  variant = 'primary',
-  size = 'md',
-  fullWidth = false,
+  variant = "primary",
+  size = "md",
   disabled = false,
   isLoading = false,
-  style,
+  fullWidth = false,
+  onPress,
 }: ButtonProps) {
-  const bg =
-    variant === 'primary'
-      ? isDarkMode
-        ? '#4A90E2'
-        : '#007AFF'
-      : variant === 'secondary'
-      ? isDarkMode
-        ? '#333'
-        : '#E5E5E5'
-      : 'transparent';
+  const [pressed, setPressed] = useState(false);
+  const [hovered, setHovered] = useState(false); // for web only
 
-  const color =
-    variant === 'primary'
-      ? '#FFF'
-      : isDarkMode
-      ? '#FFF'
-      : '#000';
+  const getBackgroundColor = () => {
+    if (disabled) return "#ccc";
 
-  const padding = size === 'sm' ? 8 : size === 'lg' ? 14 : 10;
-  const opacity = disabled || isLoading ? 0.6 : 1;
+    if (variant === "primary") return pressed ? "#0064DB" : "#007AFF";
+    if (variant === "secondary") return pressed ? "#ddd" : "#eee";
+    if (variant === "ghost") return "transparent";
+    return "#007AFF";
+  };
+
+  const getTextColor = () => {
+    if (variant === "primary") return "#fff";
+    if (variant === "secondary") return "#000";
+    if (variant === "ghost") return "#007AFF";
+    return "#fff";
+  };
+
+  const padding = size === "sm" ? 8 : size === "lg" ? 14 : 10;
 
   return (
     <TouchableOpacity
-      disabled={disabled || isLoading}
       onPress={onPress}
+      disabled={disabled || isLoading}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
       style={[
         styles.button,
         {
-          backgroundColor: bg,
+          backgroundColor: getBackgroundColor(),
           padding,
-          width: fullWidth ? '100%' : undefined,
-          opacity,
+          width: fullWidth ? "100%" : undefined,
+          opacity: disabled ? 0.6 : 1,
         },
-        style,
       ]}
     >
       <View style={styles.content}>
+        {iconLeft && !isLoading && <View style={styles.iconLeft}>{iconLeft}</View>}
 
-        {/* Left icon */}
-        {iconLeft && !isLoading && (
-          <View style={styles.iconLeft}>{iconLeft}</View>
-        )}
-
-        {/* Loading Spinner */}
         {isLoading ? (
-          <ActivityIndicator size="small" color={color} />
-        ) : typeof children === 'string' ? (
-          <Text style={[styles.text, { color }]}>{children}</Text>
+          <ActivityIndicator color={getTextColor()} />
+        ) : typeof children === "string" ? (
+          <Text style={[styles.text, { color: getTextColor() }]}>{children}</Text>
         ) : (
           children
         )}
 
-        {/* Right icon */}
-        {iconRight && !isLoading && (
-          <View style={styles.iconRight}>{iconRight}</View>
-        )}
-
+        {iconRight && !isLoading && <View style={styles.iconRight}>{iconRight}</View>}
       </View>
     </TouchableOpacity>
   );
@@ -99,22 +92,15 @@ export function Button({
 const styles = StyleSheet.create({
   button: {
     borderRadius: 10,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   content: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 6,
   },
-  iconLeft: {
-    marginRight: 4,
-  },
-  iconRight: {
-    marginLeft: 4,
-  },
-  text: {
-    fontWeight: '600',
-    fontSize: 14,
-  },
+  iconLeft: { marginRight: 4 },
+  iconRight: { marginLeft: 4 },
+  text: { fontWeight: "600", fontSize: 14 },
 });
