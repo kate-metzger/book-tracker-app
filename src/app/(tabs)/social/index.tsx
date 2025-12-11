@@ -2,6 +2,7 @@ import { TopNavBar } from '@/components/ui/TopNavBar';
 import { Button } from '@/components/ui/Button';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
 import BookClubsTab from './book-clubs-tab';
 import BuddyReadsTab from './buddy-reads-tab';
 import FeedTab from './feed-tab';
@@ -22,7 +23,7 @@ export default function Social({ isDarkMode }: SocialProps) {
   ];
 
   return (
-    <View style={{ flex: 1, backgroundColor: isDarkMode ? '#2C2C2C' : '#FFF' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: isDarkMode ? '#2C2C2C' : '#FFF' }}>
       <TopNavBar title="Social" showSearch />
 
       <ScrollView horizontal contentContainerStyle={{ padding: 10 }}>
@@ -44,6 +45,6 @@ export default function Social({ isDarkMode }: SocialProps) {
         {activeTab === 'clubs' && <BookClubsTab isDarkMode={isDarkMode} />}
         {activeTab === 'feed' && <FeedTab isDarkMode={isDarkMode} />}
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
